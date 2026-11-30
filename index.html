@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Οι εφαρμογές μου για το μάθημα 711: Εφαρμογές Πληροφορικής στην Τοπογραφία.">
+  <title>Οι εφαρμογές μου | Μάθημα 711</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --accent: #55595f;
+      --accent-dark: #34383d;
+      --accent-soft: #eceef0;
+      --ink: #202327;
+      --muted: #535a61;
+      --paper: #f6f7f8;
+      --surface: #ffffff;
+      --line: #dce6e4;
+      --shadow: 0 16px 40px rgb(22 57 62 / 8%);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hero {
+      overflow: hidden;
+      padding: 3.5rem 1.25rem 3rem;
+      background:
+        radial-gradient(ellipse at 90% 5%, rgb(255 255 255 / 17%), transparent 32rem),
+        var(--accent);
+      color: #fff;
+    }
+
+    .hero-inner,
+    main,
+    footer {
+      width: min(100% - 2.5rem, 1120px);
+      margin-inline: auto;
+    }
+
+    .course-label {
+      margin: 0 0 1.25rem;
+      color: #e0f0ef;
+      font-size: 0.9rem;
+      font-weight: 750;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .symbol {
+      display: grid;
+      width: 3.5rem;
+      height: 3.5rem;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 45%);
+      border-radius: 1.1rem;
+      background: rgb(255 255 255 / 12%);
+      font-size: 1.8rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 7vw, 4.2rem);
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+    }
+
+    .intro {
+      max-width: 45rem;
+      margin: 0.8rem 0 0;
+      color: #e5f1f0;
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+    }
+
+    .profile-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      margin: 1.75rem 0 0 4.5rem;
+      color: #e5f1f0;
+    }
+
+    .profile-details p {
+      margin: 0;
+    }
+
+    main {
+      padding-block: 2.75rem 3rem;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.65rem, 4vw, 2.2rem);
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+    }
+
+    .section-heading p {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+    }
+
+    .search-wrap {
+      margin: 1.5rem 0 1.75rem;
+    }
+
+    .search-wrap label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      min-height: 3.25rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid #aebfbd;
+      border-radius: 0.8rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .search-wrap input:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #e5a944;
+      outline-offset: 3px;
+    }
+
+    .sections {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .section-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .section-toggle {
+      display: block;
+      width: 100%;
+      padding: 1.2rem;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .section-toggle:hover {
+      background: #f9fbfa;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-chevron {
+      color: var(--accent);
+      font-size: 1.25rem;
+      transition: transform 160ms ease;
+    }
+
+    .section-toggle[aria-expanded="true"] .section-chevron {
+      transform: rotate(180deg);
+    }
+
+    .section-description {
+      display: block;
+      margin-top: 0.35rem;
+      color: var(--muted);
+    }
+
+    .section-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+
+    .count-badge,
+    .coming-badge {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 750;
+    }
+
+    .count-badge {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .coming-badge {
+      background: #f2f0e9;
+      color: #655628;
+    }
+
+    .section-content {
+      padding: 0 1.2rem 1.2rem;
+    }
+
+    .empty-state {
+      margin: 0;
+      padding: 1rem;
+      border-radius: 0.7rem;
+      background: var(--paper);
+      color: var(--muted);
+    }
+
+    .file-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .file-card {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+    }
+
+    .file-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .file-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+      margin: 0.55rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .file-explanation {
+      margin: 0.65rem 0 0;
+    }
+
+    .file-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .action-link,
+    .code-toggle {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--accent);
+      border-radius: 0.65rem;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .action-link:hover,
+    .code-toggle:hover {
+      background: var(--accent-dark);
+    }
+
+    .code-toggle {
+      background: var(--surface);
+      color: var(--accent-dark);
+    }
+
+    .code-toggle:hover {
+      background: var(--accent-soft);
+    }
+
+    .code-view {
+      max-height: 28rem;
+      overflow: auto;
+      margin: 0.9rem 0 0;
+      padding: 1rem;
+      border-radius: 0.7rem;
+      background: #10272d;
+      color: #e9f4f1;
+      font: 0.88rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: pre;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      padding-block: 1.25rem 2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    @media (min-width: 680px) {
+      .hero {
+        padding-block: 4.5rem 4rem;
+      }
+
+      .sections {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-toggle {
+        padding: 1.35rem;
+      }
+
+      .section-content {
+        padding: 0 1.35rem 1.35rem;
+      }
+    }
+
+    @media (min-width: 1020px) {
+      .sections {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="course-label">711 · ΔΙΠΑΕ Σέρρες · Χειμερινό 2026–27</p>
+      <div class="identity">
+        <span class="symbol" aria-label="Το σύμβολό μου">*</span>
+        <div>
+          <h1>Κοντού Ζωή</h1>
+          <p class="intro">Μου αρέσει να κοιμάμαι.</p>
+        </div>
+      </div>
+      <div class="profile-details">
+        <p><strong>Από:</strong> Πολύγυρος</p>
+        <p><strong>Μετά το πτυχίο:</strong> Θέλω να σπουδάσω για δεύτερο πτυχίο.</p>
+        <p><strong>Αγαπημένο χρώμα:</strong> Γκρι</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="apps-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="apps-heading">Οι εφαρμογές μου</h2>
+          <p>Υπολογιστικά φύλλα και προγράμματα για την Τοπογραφία.</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <label for="search">Αναζήτηση στις εφαρμογές</label>
+        <input id="search" type="search" placeholder="Γράψε τίτλο ή λέξη από την εξήγηση…" autocomplete="off">
+      </div>
+
+      <p id="results-status" class="sr-only" aria-live="polite"></p>
+      <div id="sections" class="sections"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="app-count">0 εφαρμογές συνολικά</p>
+    <p id="last-updated">Τελευταία ενημέρωση: —</p>
+  </footer>
+
+  <script src="efarmoges.js"></script>
+  <script>
+    (() => {
+      const catalog = window.EFARMOGES;
+      const sectionsContainer = document.querySelector("#sections");
+      const searchInput = document.querySelector("#search");
+      const resultsStatus = document.querySelector("#results-status");
+      const appCount = document.querySelector("#app-count");
+      const lastUpdated = document.querySelector("#last-updated");
+      const expandedSections = new Set();
+      const allFiles = catalog.sections.flatMap((section) => section.files);
+
+      const formatDate = (date) => {
+        if (!date) return "—";
+        const parsed = new Date(`${date}T00:00:00`);
+        if (Number.isNaN(parsed.getTime())) return date;
+        return new Intl.DateTimeFormat("el-GR", { dateStyle: "long" }).format(parsed);
+      };
+
+      const makeElement = (tag, className, text) => {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+      };
+
+      const makeFileCard = (file) => {
+        const card = makeElement("article", "file-card");
+        const title = makeElement("h3", "", file.title);
+        const metadata = makeElement("p", "file-meta");
+        metadata.append(
+          makeElement("span", "", file.type),
+          makeElement("span", "", `Ημερομηνία: ${formatDate(file.date)}`)
+        );
+        const explanation = makeElement("p", "file-explanation", file.explanation);
+        const actions = makeElement("div", "file-actions");
+        const isSheetLink = file.type === "Google Sheet";
+        const download = makeElement("a", "action-link", isSheetLink ? "Άνοιγμα" : "Κατέβασμα");
+        download.href = file.url || `${file.folder}/${file.name}`;
+        if (isSheetLink) {
+          download.target = "_blank";
+          download.rel = "noopener noreferrer";
+        } else {
+          download.download = "";
+        }
+        actions.append(download);
+        card.append(title, metadata, explanation, actions);
+
+        if (file.type === "AutoLISP" || file.name?.toLowerCase().endsWith(".lsp")) {
+          const codeButton = makeElement("button", "code-toggle", "Δες τον κώδικα");
+          codeButton.type = "button";
+          codeButton.setAttribute("aria-expanded", "false");
+          const code = makeElement("pre", "code-view");
+          code.hidden = true;
+          codeButton.addEventListener("click", async () => {
+            const opening = code.hidden;
+            code.hidden = !opening;
+            codeButton.setAttribute("aria-expanded", String(opening));
+            codeButton.textContent = opening ? "Κρύψε τον κώδικα" : "Δες τον κώδικα";
+            if (opening && !code.dataset.loaded) {
+              code.textContent = "Φόρτωση κώδικα…";
+              try {
+                const response = await fetch(`${file.folder}/${file.name}`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                code.textContent = await response.text();
+                code.dataset.loaded = "true";
+              } catch (error) {
+                code.textContent = "Δεν ήταν δυνατή η φόρτωση του κώδικα. Έλεγξε ότι η σελίδα προβάλλεται από διακομιστή και ότι το αρχείο υπάρχει.";
+                console.error("Αποτυχία φόρτωσης αρχείου AutoLISP:", error);
+              }
+            }
+          });
+          actions.append(codeButton);
+          card.append(code);
+        }
+        return card;
+      };
+
+      const render = () => {
+        const query = searchInput.value.trim().toLocaleLowerCase("el");
+        const matchingSections = [];
+        sectionsContainer.replaceChildren();
+
+        catalog.sections.forEach((section, index) => {
+          const files = query
+            ? section.files.filter((file) =>
+                `${file.title} ${file.explanation}`.toLocaleLowerCase("el").includes(query)
+              )
+            : section.files;
+          if (query && files.length === 0) return;
+
+          const isExpanded = query.length > 0 || expandedSections.has(index);
+          const card = makeElement("article", "section-card");
+          const toggle = makeElement("button", "section-toggle");
+          toggle.type = "button";
+          toggle.setAttribute("aria-expanded", String(isExpanded));
+          const panelId = `section-panel-${index}`;
+          toggle.setAttribute("aria-controls", panelId);
+          const titleRow = makeElement("span", "section-title-row");
+          titleRow.append(
+            makeElement("span", "section-title", section.title),
+            makeElement("span", "section-chevron", "⌄")
+          );
+          const description = makeElement("span", "section-description", section.description);
+          const meta = makeElement("span", "section-meta");
+          if (section.files.length === 0) {
+            meta.append(makeElement("span", "coming-badge", "Έρχεται"));
+          } else {
+            meta.append(makeElement("span", "count-badge", `${section.files.length} ${section.files.length === 1 ? "αρχείο" : "αρχεία"}`));
+          }
+          toggle.append(titleRow, description, meta);
+
+          const panel = makeElement("div", "section-content");
+          panel.id = panelId;
+          panel.hidden = !isExpanded;
+          if (files.length === 0) {
+            panel.append(makeElement("p", "empty-state", "Δεν έχουν προστεθεί ακόμη αρχεία σε αυτή την ενότητα."));
+          } else {
+            const fileList = makeElement("div", "file-list");
+            files.forEach((file) => fileList.append(makeFileCard({ ...file, folder: section.folder })));
+            panel.append(fileList);
+          }
+
+          toggle.addEventListener("click", () => {
+            if (expandedSections.has(index)) expandedSections.delete(index);
+            else expandedSections.add(index);
+            render();
+          });
+          card.append(toggle, panel);
+          sectionsContainer.append(card);
+          if (files.length > 0) matchingSections.push(...files);
+        });
+
+        if (query) {
+          resultsStatus.textContent = `${matchingSections.length} ${matchingSections.length === 1 ? "εφαρμογή βρέθηκε" : "εφαρμογές βρέθηκαν"}.`;
+          if (matchingSections.length === 0) {
+            sectionsContainer.append(makeElement("p", "empty-state", "Δεν βρέθηκαν εφαρμογές. Δοκίμασε άλλη λέξη."));
+          }
+        } else {
+          resultsStatus.textContent = `${allFiles.length} ${allFiles.length === 1 ? "εφαρμογή" : "εφαρμογές"} συνολικά.`;
+        }
+      };
+
+      appCount.textContent = `${allFiles.length} ${allFiles.length === 1 ? "εφαρμογή" : "εφαρμογές"} συνολικά`;
+      lastUpdated.textContent = `Τελευταία ενημέρωση: ${formatDate(catalog.lastUpdated)}`;
+      searchInput.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
