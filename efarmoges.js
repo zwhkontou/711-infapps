@@ -5,7 +5,16 @@ window.EFARMOGES = {
       folder: "enotita-1",
       title: "Ενότητα 1",
       description: "Οι εφαρμογές και τα εργαλεία της πρώτης ενότητας.",
-      files: []
+      files: [
+        {
+          name: "sfalmata.xlsx",
+          title: "Επεξεργασία γωνιακών μετρήσεων και διόρθωση μηκών",
+          type: "Excel",
+          date: "2026-12-07",
+          description: "Δέχεται γωνιακές μετρήσεις, ακρίβεια οργάνου, αρχικά μήκη και συντελεστή κλίμακας. Υπολογίζει υπόλοιπα και στατιστικά, επισημαίνει μετρήσεις προς απόρριψη και δίνει τα διορθωμένα μήκη.",
+          url: "https://raw.githubusercontent.com/zwhkontou/711-infapps/main/sfalmata.xlsx"
+        }
+      ]
     },
     {
       folder: "enotita-2",
